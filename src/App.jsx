@@ -1,18 +1,41 @@
 import { useState, useRef } from "react";
 
+import imgWarehouse from "./warehouse lot 1001XX.jpg";
+import imgOni622 from "./Oni 622ZR.webp";
+import imgOni902 from "./Oni 902ZR.webp";
+import imgIH634 from "./IH-634S.webp";
+import imgIH888 from "./IH-888S.webp";
+import imgMomotaro0605 from "./Momotaro 0605-SP.webp";
+import imgMomotaro0405 from "./momotaro 0405-V.jpg";
+import imgSugarcane from "./Sugarcane SC41947.jpg";
+import imgFlatHead from "./The Flat Head FN-3005.jfif";
+import imgPBJ from "./Pure Blue Japan XX-019.webp";
+import imgSamurai from "./Samurai S710XX.jpg";
+import imgTCB from "./TCB 50s.jpg";
+import imgSDA from "./studio d'artisan SD-107.webp";
+import imgFullcount from "./fullcount 1101.webp";
+import imgKapital from "./Kapital century denim cisco.webp";
+import imgBuzzRicksons from "./Buzz Rickson BR43041.webp";
+import imgBoncoura from "./Boncoura 66.jpg";
+
 const IMG = {
-  "Warehouse-Lot 1001XX": "https://cdn.shopify.com/s/files/1/0624/1493/8498/files/warehouse-co-lot-1001xx-jeans-1-jeans-warehouse-co-811981.jpg?v=1720607780&width=500",
-  "Oni Denim-622ZR": "https://cdn.shopify.com/s/files/1/0550/1726/6597/files/oni-denim-622zr-kab-secret-denim-kabuki-selvedge-20oz-relaxed-tapered-jeans.jpg?v=1722432785&width=500",
-  "Oni Denim-902ZR": "https://cdn.shopify.com/s/files/1/0027/4376/1498/products/902ZR-KABEG_1024x1024.jpg?v=1663273193",
-  "Iron Heart-IH-634S": "https://www.ironheart.co.uk/media/catalog/product/cache/1/image/930x/040ec09b1e35df139433887a97daa66f/i/h/ih-634s_indigo_01_1.jpg",
-  "Iron Heart-IH-888S": "https://www.ironheart.co.uk/media/catalog/product/cache/1/image/930x/040ec09b1e35df139433887a97daa66f/i/h/ih-888s-142_indigo_01.jpg",
-  "Momotaro-0605-SP": "https://cdn.shopify.com/s/files/1/0550/1726/6597/files/momotaro-0605-sp-going-to-battle-15-7oz-high-tapered-jeans.jpg?v=1716290766&width=500",
-  "Momotaro-0405-V": "https://cdn.shopify.com/s/files/1/0550/1726/6597/files/momotaro-0405-v-15-7oz-high-tapered-jeans.jpg?v=1716275973&width=500",
-  "The Flat Head-FN-3005": "https://cdn.shopify.com/s/files/1/0550/1726/6597/files/the-flat-head-3005-14-5oz-regular-straight-jeans.jpg?v=1716194654&width=500",
-  "Pure Blue Japan-XX-019": "https://cdn.shopify.com/s/files/1/0550/1726/6597/files/pure-blue-japan-14oz-xx-019-relaxed-tapered-jeans.jpg?v=1718889849&width=500",
-  "Samurai Jeans-S710XX": "https://cdn.shopify.com/s/files/1/0550/1726/6597/files/samurai-jeans-s710xx-bk-17oz-sulfide-black-denim-slim-straight-jeans.jpg?v=1722432757&width=500",
-  "TCB Jeans-50's": "https://cdn.shopify.com/s/files/1/0550/1726/6597/files/tcb-50-s-regular-straight-jeans.jpg?v=1716373820&width=500",
-  "Tanuki-HT": "https://cdn.shopify.com/s/files/1/0027/4376/1498/products/IDHT1_1024x1024.jpg?v=1663273193",
+  "Warehouse-Lot 1001XX": imgWarehouse,
+  "Oni Denim-622ZR": imgOni622,
+  "Oni Denim-902ZR": imgOni902,
+  "Iron Heart-IH-634S": imgIH634,
+  "Iron Heart-IH-888S": imgIH888,
+  "Momotaro-0605-SP": imgMomotaro0605,
+  "Momotaro-0405-V": imgMomotaro0405,
+  "Sugar Cane-SC41947": imgSugarcane,
+  "The Flat Head-FN-3005": imgFlatHead,
+  "Pure Blue Japan-XX-019": imgPBJ,
+  "Samurai Jeans-S710XX": imgSamurai,
+  "TCB Jeans-50's": imgTCB,
+  "Studio D'Artisan-SD-107": imgSDA,
+  "Fullcount-1101": imgFullcount,
+  "Kapital-Century Cisco": imgKapital,
+  "Buzz Rickson's-BR43041": imgBuzzRicksons,
+  "Boncoura-66": imgBoncoura,
 };
 
 const DENIM_DB = [
