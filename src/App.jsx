@@ -1,4 +1,11 @@
 import { useState, useRef } from "react";
+import {
+  inToCm,
+  getEffectiveMeasurement,
+  findBestSize,
+  getBreakLength,
+  getRiseRec,
+} from "./utils";
 
 import imgWarehouse from "./warehouse lot 1001XX.jpg";
 import imgOni622 from "./Oni 622ZR.webp";
@@ -59,46 +66,6 @@ const DENIM_DB = [
   { brand:"Boncoura", model:"66", subtitle:"Ivy League Jean", weight:"15oz", fit:"Straight", treatment:"Lightly Rinsed", riseType:"high", cotton:"Proprietary 'Ikemen' denim", loom:"Vintage shuttle loom", price:"$380–$450", country:"Japan", details:"Obsessive craftsmanship. 'Ikemen' denim is exclusive. Minimal further shrinkage. Short inseams (~31\").", bodyType:"Average builds under 6'1\". WARNING: 31\" inseams are too short for taller wearers.", shrinkage:{waist:0.25,inseam:0.25,thigh:0.1,rise:0.1}, waistStretch:1, sizes:[{tag:30,waist:31,rise:12.25,thigh:12.75,knee:9.75,inseam:31.25,hem:9},{tag:32,waist:33,rise:12.25,thigh:13,knee:9.75,inseam:31,hem:9.25},{tag:34,waist:35,rise:12.5,thigh:13.75,knee:10.25,inseam:31.25,hem:9.5},{tag:36,waist:37,rise:13,thigh:14,knee:10.5,inseam:31.5,hem:9.75}] },
 ];
 
-const inToCm = (v) => (v * 2.54).toFixed(1);
-
-// Pick the right measurement based on where the jean sits on the body
-function getEffectiveMeasurement(model, naturalWaist, hip) {
-  if (model.riseType === "high") return naturalWaist;
-  if (model.riseType === "low") return hip || naturalWaist;
-  // mid: blend slightly toward hip if hip is provided
-  if (hip) return naturalWaist * 0.7 + hip * 0.3;
-  return naturalWaist;
-}
-
-function findBestSize(model, effectiveWaist) {
-  const isUnsanf = model.treatment.toLowerCase().includes("unsanforized") && !model.treatment.toLowerCase().includes("ow");
-  let bestSize = null, bestDiff = Infinity;
-  for (const s of model.sizes) {
-    const eff = isUnsanf
-      ? s.waist - model.shrinkage.waist + model.waistStretch
-      : s.waist + model.waistStretch;
-    const diff = Math.abs(eff - effectiveWaist);
-    if (diff < bestDiff || (diff === bestDiff && eff > effectiveWaist)) {
-      bestDiff = diff;
-      bestSize = { ...s, effectiveWaist: eff, isUnsanf };
-    }
-  }
-  return bestSize;
-}
-
-function getBreakLength(hCm, bt) {
-  const ins = hCm ? (hCm * 0.45) / 2.54 : null;
-  if (!ins) return null;
-  const nb = ins - 1;
-  return bt === "none" ? nb : bt === "quarter" ? nb + 0.5 : bt === "half" ? nb + 1 : nb + 2;
-}
-
-function getRiseRec(h) {
-  if (!h) return null;
-  if (h < 170) return { rec: 'High rise (11"+)', reason: "Lengthens shorter legs" };
-  if (h < 180) return { rec: 'Mid rise (9.5–11")', reason: "Balanced proportions" };
-  return { rec: 'Mid-to-low rise (9–10.5")', reason: "Longer legs carry lower waistlines" };
-}
 
 const RISE_LABEL = { high: "High rise", mid: "Mid rise", low: "Low-mid rise" };
 const RISE_COLOR = { high: "#8b1a1f", mid: "#C41E24", low: "#d4574b" };
